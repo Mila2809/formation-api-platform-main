@@ -1,0 +1,97 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {% if currentCategory is defined %}
+        {{ currentCategory.title }} - SIREN
+    {% else %}
+        Collection - SIREN
+    {% endif %}
+{% endblock %}
+
+{% block body %}
+<div class="flex gap-8">
+    <aside class="w-64 flex-shrink-0">
+        <div class="card-siren rounded-lg p-6 sticky top-28">
+            <h2 class="text-lg font-serif text-white mb-6 uppercase tracking-widest">Collections</h2>
+            <ul class="space-y-1">
+                <li>
+                    <a href="{{ path('app_home') }}" 
+                        class="block px-4 py-3 {% if currentCategory is not defined %}bg-red-600 text-white{% else %}text-gray-400 hover:text-white hover:bg-gray-800{% endif %} transition-all uppercase text-sm tracking-wider">
+                        Tout
+                    </a>
+                </li>
+                {% for category in categories %}
+                <li>
+                    <a href="{{ path('app_category', {id: category.id}) }}" 
+                        class="block px-4 py-3 {% if currentCategory is defined and currentCategory.id == category.id %}bg-red-600 text-white{% else %}text-gray-400 hover:text-white hover:bg-gray-800{% endif %} transition-all uppercase text-sm tracking-wider">
+                        {{ category.title }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </aside>
+
+    <div class="flex-1">
+        <div class="mb-12 accent-red pl-6">
+            <h1 class="text-5xl font-serif text-white mb-3">
+                {% if currentCategory is defined %}
+                    {{ currentCategory.title }}
+                {% else %}
+                    Toute la Collection
+                {% endif %}
+            </h1>
+            <p class="text-gray-400 text-sm uppercase tracking-widest">
+                {{ products|length }} pièce{% if products|length > 1 %}s{% endif %} disponible{% if products|length > 1 %}s{% endif %}
+            </p>
+        </div>
+
+        {% if products|length > 0 %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for product in products %}
+            <div class="card-siren rounded-lg overflow-hidden hover-siren group">
+                <div class="h-80 bg-gradient-to-br from-gray-800 to-black flex items-center justify-center overflow-hidden">
+                    {% if product.imageUrl %}
+                        <img src="{{ product.imageUrl }}" 
+                            alt="{{ product.titlz }}" 
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    {% else %}
+                        <svg class="w-20 h-20 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    {% endif %}
+                </div>
+
+                <div class="p-6">
+                    <h3 class="text-xl font-serif text-white mb-3 group-hover:text-red-500 transition-colors">
+                        {{ product.titlz }}
+                    </h3>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                        {{ product.content|default('Aucune description disponible')|slice(0, 100) }}...
+                    </p>
+                    
+                    <div class="flex items-center justify-end">
+                        <a href="{{ path('app_product_show', {id: product.id}) }}" 
+                            class="text-red-500 hover:text-red-400 text-sm uppercase tracking-widest font-medium flex items-center group">
+                            Découvrir
+                            <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="card-siren rounded-lg p-20 text-center">
+            <svg class="w-16 h-16 mx-auto mb-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <h3 class="text-2xl font-serif text-white mb-3">Aucune pièce trouvée</h3>
+            <p class="text-gray-400">Cette collection sera bientôt disponible.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

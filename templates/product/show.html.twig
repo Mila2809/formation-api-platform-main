@@ -1,0 +1,95 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.titlz }} - SIREN{% endblock %}
+
+{% block body %}
+<nav class="mb-8">
+    <ol class="flex items-center space-x-2 text-sm text-gray-400">
+        <li>
+            <a href="{{ path('app_home') }}" class="hover:text-red-500 transition-colors uppercase tracking-wider">
+                Collection
+            </a>
+        </li>
+        <li>
+            <svg class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+            </svg>
+        </li>
+        <li class="text-white font-medium uppercase tracking-wider">{{ product.titlz }}</li>
+    </ol>
+</nav>
+
+<div class="card-siren rounded-lg overflow-hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+        <div class="relative bg-gradient-to-br from-gray-800 to-black flex items-center justify-center overflow-hidden min-h-[600px] lg:min-h-[700px]">
+            {% if product.imageUrl %}
+                <img src="{{ product.imageUrl }}" 
+                    alt="{{ product.titlz }}" 
+                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+            {% else %}
+                <svg class="w-32 h-32 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+            {% endif %}
+            
+            <div class="absolute top-6 left-6">
+                <span class="bg-red-600 text-white px-4 py-2 text-xs uppercase tracking-widest font-medium">
+                    Nouvelle Collection
+                </span>
+            </div>
+        </div>
+
+        <div class="flex flex-col justify-center p-12 lg:p-16 space-y-8">
+            <div class="accent-red pl-6">
+                <h1 class="text-5xl lg:text-6xl font-serif text-white mb-4 leading-tight">
+                    {{ product.titlz }}
+                </h1>
+                <div class="flex items-center space-x-4 text-sm text-gray-400 uppercase tracking-widest">
+                    <span>Ref: #{{ product.id }}</span>
+                    <span>•</span>
+                    <span>En Stock</span>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800"></div>
+
+            <div class="space-y-4">
+                <h2 class="text-xl font-serif text-white uppercase tracking-wider">
+                    Description
+                </h2>
+                <p class="text-gray-300 leading-relaxed text-lg">
+                    {{ product.content|default('Aucune description disponible pour ce produit.') }}
+                </p>
+            </div>
+
+            <div class="border-t border-gray-800"></div>
+
+            <div class="space-y-4">
+                <button onclick="alert('Fonctionnalité à venir !')" 
+                        class="w-full btn-primary text-white py-4 text-sm uppercase tracking-widest font-medium flex items-center justify-center group">
+                    Ajouter au panier
+                    <svg class="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                </button>
+                
+                <a href="{{ path('app_home') }}" 
+                    class="w-full bg-transparent border border-gray-700 hover:border-gray-600 text-white py-4 text-center text-sm uppercase tracking-widest font-medium transition-all block">
+                    ← Continuer mes achats
+                </a>
+            </div>
+
+
+            <div class="flex items-start space-x-3 text-xs text-gray-500 pt-6">
+                <svg class="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <p class="leading-relaxed">
+                    Paiement sécurisé • Retours gratuits sous 30 jours • Service client premium disponible
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

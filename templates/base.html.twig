@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SIREN - Élégance Moderne{% endblock %}</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>🖤</text></svg>">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    {% block stylesheets %}
+    <style>
+        :root {
+            --siren-black: #0a0a0a;
+            --siren-dark: #1a1a1a;
+            --siren-red: #dc2626;
+            --siren-red-light: #ef4444;
+            --siren-white: #fafafa;
+            --siren-gray: #737373;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--siren-black);
+            color: var(--siren-white);
+        }
+        
+        h1, h2, h3, .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+        
+        /* Navbar glass effect */
+        nav {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(220, 38, 38, 0.1);
+        }
+        
+        /* Effet hover élégant */
+        .hover-siren {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-siren:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(220, 38, 38, 0.2);
+        }
+        
+        /* Accents rouges */
+        .accent-red {
+            border-left: 3px solid var(--siren-red);
+        }
+        
+        /* Cards style */
+        .card-siren {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Boutons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--siren-red) 0%, var(--siren-red-light) 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+        }
+    </style>
+    {% endblock %}
+</head>
+<body class="bg-black">
+    <nav class="fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <a href="{{ path('app_home') }}" class="flex items-center group">
+                        <span class="text-3xl font-serif text-white tracking-widest group-hover:text-red-500 transition-colors">
+                            SIREN
+                        </span>
+                        <span class="ml-2 text-xs text-gray-400 uppercase tracking-wider">Élégance Moderne</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="{{ path('app_home') }}" class="text-gray-300 hover:text-white text-sm font-light uppercase tracking-wider transition-colors">
+                        Collection
+                    </a>
+                    
+                    {% if app.user %}
+                        <span class="text-gray-400 text-sm flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                            </svg>
+                            {{ app.user.firstname }}
+                        </span>
+                        <a href="{{ path('app_logout') }}" class="text-gray-400 hover:text-red-500 text-sm uppercase tracking-wider transition-colors">
+                            Déconnexion
+                        </a>
+                    {% else %}
+                        <a href="{{ path('app_login') }}" class="text-gray-300 hover:text-white text-sm uppercase tracking-wider transition-colors">
+                            Connexion
+                        </a>
+                        <a href="{{ path('app_register') }}" class="btn-primary text-white px-6 py-2 text-sm uppercase tracking-wider font-medium">
+                            Inscription
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20 min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            {% block body %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="border-t border-gray-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center">
+                <p class="text-3xl font-serif text-white mb-2">SIREN</p>
+                <p class="text-gray-500 text-sm uppercase tracking-widest">Élégance Professionnelle</p>
+            </div>
+        </div>
+    </footer>
+
+    {% block javascripts %}{% endblock %}
+</body>
+</html>
